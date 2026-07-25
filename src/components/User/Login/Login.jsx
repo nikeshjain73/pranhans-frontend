@@ -192,7 +192,7 @@ const Login = () => {
             <div className="col-md-6 col-lg-5 col-sm-12">
               <div className="card p-3 cardTransparent mb-0">
                 <div className="logoLogin d-flex align-center justify-content-center mb-2">
-                  <img src="/assets/img/pranhans-logo.svg" alt="Logo" />
+                  <img src="/assets/img/pranhans-logo.svg" alt="Logo" style={{ width: "80%" }} />
                 </div>
 
                 {firmData?.length === 0 || yearData?.length === 0 ? (
