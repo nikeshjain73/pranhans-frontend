@@ -131,7 +131,7 @@ const EmployeeType = () => {
                                 </ul>
                             </div>
                             <div className="col-auto float-end ms-auto">
-                                {/* {/* <Link to='/user/manage-employee-type' className="btn btn-success"><i className="fa-solid fa-plus"></i> Add Employee Type</Link> */} */}
+                                <Link to='/user/manage-employee-type' className="btn btn-success"><i className="fa-solid fa-plus"></i> Add Employee Type</Link>
                             </div>
                         </div>
                     </div>

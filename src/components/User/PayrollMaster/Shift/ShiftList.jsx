@@ -133,7 +133,7 @@ const ShiftList = () => {
                                 </ul>
                             </div>
                             <div className="col-auto float-end ms-auto">
-                                {/* {/* {/* <Link to='/user/manage-shift' className="btn btn-success"><i className="fa-solid fa-plus"></i> Add Shift</Link> */} */} */}
+                                <Link to='/user/manage-shift' className="btn btn-success"><i className="fa-solid fa-plus"></i> Add Shift</Link>
                             </div>
                         </div>
                     </div>

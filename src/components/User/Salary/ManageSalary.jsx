@@ -72,6 +72,8 @@ console.log("isBankDetailOnly",isBankDetailOnly);
   const [isSubmitPending, setIsSubmitPending] = useState(false);
   const [allEmpData, setAllEmpData] = useState([]);
   const [selectedEmployee, setSelectedEmployee] = useState([]);
+  const [passbookFile, setPassbookFile] = useState(null);
+  const [removeExistingPassbook, setRemoveExistingPassbook] = useState(false);
 
   const data = location.state;
   // console.log(data, '@@');
@@ -370,7 +372,7 @@ const handleSubmit = (more) => {
     }
     setDisable(true);
 
-    const bodyFormData = new URLSearchParams();
+    const bodyFormData = new FormData();
     bodyFormData.append('firm_id', localStorage.getItem('PAY_USER_FIRM_ID'));
     bodyFormData.append('year_id', localStorage.getItem('PAY_USER_YEAR_ID'));
     bodyFormData.append('employee', selectedEmployee[0]?.value);
@@ -408,6 +410,12 @@ const handleSubmit = (more) => {
       bodyFormData.append('bank_branch_name', salary?.bank_branch_name);
       bodyFormData.append('bank_account_no', salary?.bank_account_no);
       bodyFormData.append('bank_account_ifsc', salary?.bank_account_ifsc);
+      if (passbookFile) {
+        bodyFormData.append('bank_pass_book', passbookFile);
+      }
+      if (removeExistingPassbook) {
+        bodyFormData.append('remove_passbook', true);
+      }
     }
 
     // Conditional API URL
@@ -420,7 +428,6 @@ const handleSubmit = (more) => {
       url: apiURL,
       data: bodyFormData,
       headers: {
-        'Content-Type': 'application/x-www-form-urlencoded',
         Authorization: 'Bearer ' + localStorage.getItem('PAY_USER_TOKEN')
       }
     }).then((response) => {
@@ -719,6 +726,39 @@ const validation = () => {
   const handleOpen = () => {
     setIsSidebarOpen(!isSidebarOpen)
   }
+
+  const renderPassbookPreview = () => {
+    if (passbookFile) {
+      const isPdf = passbookFile.type === 'application/pdf' || passbookFile.name.toLowerCase().endsWith('.pdf');
+      const fileUrl = URL.createObjectURL(passbookFile);
+      return (
+        <div className="mt-2" style={{ position: 'relative', display: 'inline-block' }}>
+          {isPdf ? (
+            <a href={fileUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline-primary btn-sm"><i className='fa fa-file-pdf'></i> Preview PDF</a>
+          ) : (
+            <img src={fileUrl} alt="bank_passbook_preview" style={{ height: "100px", width: "100px", objectFit: "cover", borderRadius: "8px", border: "1px solid #ccc" }} />
+          )}
+          <br/>
+          <button type="button" className="btn text-danger btn-sm mt-1" onClick={() => setPassbookFile(null)}><i className='fa fa-trash'></i> Remove</button>
+        </div>
+      );
+    } else if (data?.bank_pass_book && !removeExistingPassbook) {
+      const fileUrl = `${PAY_URL.replace('/api', '')}/uploads/${data.bank_pass_book}`;
+      const isPdf = data.bank_pass_book.toLowerCase().endsWith('.pdf');
+      return (
+        <div className="mt-2" style={{ position: 'relative', display: 'inline-block' }}>
+          {isPdf ? (
+            <a href={fileUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline-primary btn-sm"><i className='fa fa-download'></i> Download / View PDF</a>
+          ) : (
+            <img src={fileUrl} alt="bank_passbook" style={{ height: "100px", width: "100px", objectFit: "cover", borderRadius: "8px", border: "1px solid #ccc" }} />
+          )}
+          <br/>
+          <button type="button" className="btn text-danger btn-sm mt-1" onClick={() => setRemoveExistingPassbook(true)}><i className='fa fa-trash'></i> Remove</button>
+        </div>
+      );
+    }
+    return null;
+  };
 
   // return (
   //   <div className={`main-wrapper ${isSidebarOpen ? 'slide-nav' : ''}`}>
@@ -1739,6 +1779,19 @@ const validation = () => {
                     <div className='error'>{error?.bank_account_ifsc_err}</div>
                   </div>
                 </div>
+
+                <div className="col-md-12 col-lg-12 col-xxl-12 col-sm-12">
+                  <div className="cardNum">
+                    <div className="mb-3">
+                      <label htmlFor="bankPassbook" className="form-label">Bank Passbook (Image/PDF)</label>
+                      <input type="file" className="form-control" id="bankPassbook"
+                        accept="image/*,.pdf"
+                        onChange={(e) => setPassbookFile(e.target.files[0])}
+                      />
+                      {renderPassbookPreview()}
+                    </div>
+                  </div>
+                </div>
               </div>
 
               {data?._id ? (
@@ -1918,6 +1971,19 @@ const validation = () => {
                       onChange={handleChange} name='bank_account_ifsc' value={salary?.bank_account_ifsc}
                     />
                     <div className='error'>{error?.bank_account_ifsc_err}</div>
+                  </div>
+                </div>
+                
+                <div className="col-md-4 col-lg-4 col-xxl-4 col-sm-12">
+                  <div className="cardNum">
+                    <div className="mb-3">
+                      <label htmlFor="bankPassbookOnly" className="form-label">Bank Passbook (Image/PDF)</label>
+                      <input type="file" className="form-control" id="bankPassbookOnly"
+                        accept="image/*,.pdf"
+                        onChange={(e) => setPassbookFile(e.target.files[0])}
+                      />
+                      {renderPassbookPreview()}
+                    </div>
                   </div>
                 </div>
               </div>

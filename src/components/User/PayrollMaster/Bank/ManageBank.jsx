@@ -104,9 +104,6 @@ const ManageBank = () => {
                         </div>
 
                         <div className="card p-3 basicform">
-                            {/* <div className=" mb-3 titleForm border-bottom">
-                                <h4>Add Bank</h4>
-                            </div> */}
 
                             <div className="row card_id d-flex justify-content-start align-center">
                                 <div className="col-md-4 col-lg-4 col-xxl-4 col-sm-12">

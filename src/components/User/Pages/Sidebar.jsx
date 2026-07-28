@@ -165,6 +165,11 @@ const isSubUser = DecryptCode('PAY_SUB_USER');           // true → sub-user
                             <Link to="/user/employee-management"><i className="fa-solid fa-user"></i><span>Employee</span></Link>
                         </li>
 
+                        <li className={` ${location.pathname === "/user/project-management" ||
+                            location.pathname === '/user/manage-project' ? "active" : ""}`}>
+                            <Link to="/user/project-management"><i className="fa-solid fa-building"></i><span>Project / Site</span></Link>
+                        </li>
+
                         <li className={` ${location.pathname === "/user/workingday-management" ||
                             location.pathname === '/user/manage-workingday' ? "active" : ""}`}>
                             <Link to="/user/workingday-management"><i className="fa-solid fa-calendar-check"></i><span>Working Day</span></Link>
@@ -177,15 +182,15 @@ const isSubUser = DecryptCode('PAY_SUB_USER');           // true → sub-user
                                 <Link to='/user/salary-management'><i className="fa-solid fa-money-bill"></i><span>Salaries</span></Link>
                             </li>
                         ) : null} */}
-{(isSubUser || isBankDetailOnly) && (
-  <li className={`${location.pathname === "/user/salary-management" ||
-    location.pathname === "/user/manage-salary" ? "active" : ""}`}>
-    <Link to="/user/salary-management">
-      <i className="fa-solid fa-money-bill"></i>
-      <span>{isSubUser ? "Salaries" : "Bank Details"}</span>
-    </Link>
-  </li>
-)}
+                        {(isSubUser || isBankDetailOnly) && (
+                        <li className={`${location.pathname === "/user/salary-management" ||
+                            location.pathname === "/user/manage-salary" ? "active" : ""}`}>
+                            <Link to="/user/salary-management">
+                            <i className="fa-solid fa-money-bill"></i>
+                            <span>{isSubUser ? "Salaries" : "Bank Details"}</span>
+                            </Link>
+                        </li>
+                        )}
 
 
 

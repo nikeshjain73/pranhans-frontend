@@ -65,7 +65,8 @@ import AttendanceRegister from '../components/User/Report/AttendanceRegister'
 import YearlyDetailReport from '../components/User/Report/YearlyDetailReport'
 import EsicList from '../components/User/Report/EsicList'
 import LoanStatus from '../components/User/Loan/LoanStatus'
-
+import ProjectList from '../components/User/Project/ProjectList'
+import ManageProject from '../components/User/Project/ManageProject'
 const User = () => {
 
     const descryptVal = DecryptCode();
@@ -180,6 +181,9 @@ const User = () => {
 
             <Route path='/user/employee-type-management' element={<EmployeeType />} />
             <Route path='/user/manage-employee-type' element={<ManageEmployeeType />} />
+
+            <Route path='/user/project-management' element={<ProjectList />} />
+            <Route path='/user/manage-project' element={<ManageProject />} />
 
             <Route path="/user/*" element={<Navigate to="/user/dashboard" />} />
         </Routes>

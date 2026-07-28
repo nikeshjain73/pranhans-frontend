@@ -133,7 +133,7 @@ const DepartmentList = () => {
                                 </ul>
                             </div>
                             <div className="col-auto float-end ms-auto">
-                                {/* {/* <Link to='/user/manage-department' className="btn btn-success"><i className="fa-solid fa-plus"></i> Add Department</Link> */} */}
+                                 <Link to='/user/manage-department' className="btn btn-success"><i className="fa-solid fa-plus"></i> Add Department</Link> 
                             </div>
                         </div>
                     </div>

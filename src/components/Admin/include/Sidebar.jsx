@@ -53,6 +53,12 @@ const Sidebar = () => {
                             <Link to="/admin/firm-management"><i className="fa-solid fa-building"></i><span>Firm</span></Link>
                         </li>
 
+                        <li className={` ${location.pathname === "/admin/project-management" ||
+                            location.pathname === "/admin/manage-project"
+                            ? "active" : ""}`}>
+                            <Link to="/admin/project-management"><i className="fa-solid fa-briefcase"></i><span>Project / Site</span></Link>
+                        </li>
+
                         <li className={` ${location.pathname === "/admin/year-management" ||
                             location.pathname === "/admin/manage-year"
                             ? "active" : ""}`}>

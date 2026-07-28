@@ -131,7 +131,7 @@ const Skill = () => {
                                 </ul>
                             </div>
                             <div className="col-auto float-end ms-auto">
-                                {/* {/* <Link to='/user/manage-skill' className="btn btn-success"><i className="fa-solid fa-plus"></i> Add Skill</Link> */} */}
+                                <Link to='/user/manage-skill' className="btn btn-success"><i className="fa-solid fa-plus"></i> Add Skill</Link>
                             </div>
                         </div>
                     </div>

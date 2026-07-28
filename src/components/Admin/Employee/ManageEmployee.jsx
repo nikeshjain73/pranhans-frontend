@@ -1,9 +1,29 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import Sidebar from '../include/Sidebar'
 import Header from '../include/Header'
 import { Link } from 'react-router-dom'
+import { MultiSelect } from "react-multi-select-component";
+import axios from 'axios';
+import { PAY_URL } from '../../../BaseURL';
 
 const ManageEmployee = () => {
+    const [projectsList, setProjectsList] = useState([]);
+    const [selectedProjects, setSelectedProjects] = useState([]);
+
+    useEffect(() => {
+        getProjectList();
+    }, []);
+
+    const getProjectList = () => {
+        axios.get(`${PAY_URL}/user/get-project`, {
+            headers: { Authorization: "Bearer " + localStorage.getItem('PAY_USER_TOKEN') }
+        }).then((response) => {
+            if (response.data.success) {
+                const formatted = response.data.data.map((p) => ({ label: p.name, value: p._id }));
+                setProjectsList(formatted);
+            }
+        }).catch((err) => console.log(err));
+    };
     return (
         <div className="main-wrapper">
             <Header />
@@ -51,6 +71,21 @@ const ManageEmployee = () => {
 
                             </div>
 
+                            <div className="col-md-12 col-lg-12 col-xxl-12 col-sm-12">
+                                <div className="cardNum">
+                                    <div className="mb-3">
+                                        <label className="form-label">Projects (Multiple)</label>
+                                        <MultiSelect
+                                            options={projectsList}
+                                            value={selectedProjects}
+                                            onChange={setSelectedProjects}
+                                            labelledBy="Select Projects"
+                                            hasSelectAll={false}
+                                            className="form-control p-0"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
 

@@ -25,6 +25,8 @@ import ManageUser from '../components/Admin/User/ManageUser'
 import AdminEditProfile from '../components/Admin/Profile/AdminEditProfile'
 import Storage from '../components/Admin/Store/Store'
 import ManageStorage from '../components/Admin/Store/ManageStore'
+import ProjectList from '../components/Admin/Project/ProjectList'
+import ManageProject from '../components/Admin/Project/ManageProject'
 
 import BankList from '../components/Admin/PayrollMaster/Bank/BankList';
 import ManageBank from '../components/Admin/PayrollMaster/Bank/ManageBank';
@@ -76,6 +78,10 @@ const Admin = () => {
                 {/* Firm */}
                 <Route path='/admin/firm-management' element={<FirmList />} />
                 <Route path='/admin/manage-firm' element={<ManageFirm />} />
+
+                {/* Project */}
+                <Route path='/admin/project-management' element={<ProjectList />} />
+                <Route path='/admin/manage-project' element={<ManageProject />} />
 
                 {/* Employee */}
                 <Route path='/admin/employee-management' element={<EmployeeList />} />

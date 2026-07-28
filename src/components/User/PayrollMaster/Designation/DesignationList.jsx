@@ -132,7 +132,7 @@ const DesignationList = () => {
                                 </ul>
                             </div>
                             <div className="col-auto float-end ms-auto">
-                                {/* {/* <Link to='/user/manage-designation' className="btn btn-success"><i className="fa-solid fa-plus"></i> Add Designation</Link> */} */}
+                                <Link to='/user/manage-designation' className="btn btn-success"><i className="fa-solid fa-plus"></i> Add Designation</Link>
                             </div>
                         </div>
                     </div>

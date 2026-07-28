@@ -13,6 +13,7 @@ import moment from 'moment';
 import { getUserSkill } from '../../../Store/User/Skill/getSkill';
 import { getUserEmployeeType } from '../../../Store/User/EmployeeType/getEmployeeType';
 import CopyRight from '../Pages/CopyRight';
+import { MultiSelect } from "react-multi-select-component";
 
 const ManageEmployee = () => {
 
@@ -126,6 +127,11 @@ const ManageEmployee = () => {
         married_status: location?.state?.married_status
       });
 
+      if (location.state.projects?.length) {
+        const formatted = location.state.projects.map((p) => (typeof p === 'object' ? { label: p.name || 'Project', value: p._id || p } : { label: 'Project', value: p }));
+        setSelectedProjects(formatted);
+      }
+
       setSelectedState(location.state?.state);
       setSelectedCity(location.state?.city);
       setSelectedPrevState(location.state?.pre_state);
@@ -164,6 +170,25 @@ const ManageEmployee = () => {
   const shiftData = useSelector((state) => state?.getUserShift?.user?.data);
   const skillData = useSelector((state) => state?.getUserSkill?.user?.data);
   const employeeType = useSelector((state) => state?.getUserEmployeeType?.user?.data);
+
+  const [projectsList, setProjectsList] = useState([]);
+  const [selectedProjects, setSelectedProjects] = useState([]);
+
+  useEffect(() => {
+    getProjectList();
+  }, []);
+
+  const getProjectList = () => {
+    axios.get(`${PAY_URL}/user/get-project`, {
+      headers: { Authorization: "Bearer " + localStorage.getItem('PAY_USER_TOKEN') }
+    }).then((response) => {
+      if (response.data.success) {
+        // Format for react-multi-select-component
+        const formatted = response.data.data.map((p) => ({ label: p.name, value: p._id }));
+        setProjectsList(formatted);
+      }
+    }).catch((err) => console.log(err));
+  };
 
   const [age, setAge] = useState('');
   const [employee, setEmployee] = useState({
@@ -485,6 +510,11 @@ const ManageEmployee = () => {
       bodyFormData.append('pf_no', employee.pf_no);
       bodyFormData.append('married_status', employee.married_status);
 
+      // Add projects
+      if (selectedProjects?.length > 0) {
+        bodyFormData.append('projects', JSON.stringify(selectedProjects.map(p => p.value)));
+      }
+
       // console.log(multiImg, 'BODY')
 
       if (isCollapsed === true) {
@@ -747,23 +777,23 @@ const ManageEmployee = () => {
         err['emergency_relation_err'] = 'Please enter relation';
       }
 
-      if (!employee?.emergency_person_dob) {
-        isValid = false;
-        err['emergency_person_dob_err'] = 'Please enter dob';
-      }
+      // if (!employee?.emergency_person_dob) {
+      //   isValid = false;
+      //   err['emergency_person_dob_err'] = 'Please enter dob';
+      // }
 
-      if (!employee.emergency_person_aadhar_number) {
-        isValid = false;
-        err['emergency_person_aadhar_number_err'] = "Please enter aadhaar card number"
-      } else if (!/^\d{12}$/.test(employee.emergency_person_aadhar_number)) {
-        isValid = false;
-        err['emergency_person_aadhar_number_err'] = "Please enter valid aadhar card number."
-      }
+      // if (!employee.emergency_person_aadhar_number) {
+      //   isValid = false;
+      //   err['emergency_person_aadhar_number_err'] = "Please enter aadhaar card number"
+      // } else if (!/^\d{12}$/.test(employee.emergency_person_aadhar_number)) {
+      //   isValid = false;
+      //   err['emergency_person_aadhar_number_err'] = "Please enter valid aadhar card number."
+      // }
 
-      if (!employee.emergency_person_aadhar_photo) {
-        isValid = false;
-        err['emergency_person_aadhar_photo_err'] = "Please select aadhar card image"
-      }
+      // if (!employee.emergency_person_aadhar_photo) {
+      //   isValid = false;
+      //   err['emergency_person_aadhar_photo_err'] = "Please select aadhar card image"
+      // }
 
     } else if (isCollapsedContact === false) {
       if (employee?.emergency_contact_number || employee.emergency_contact_person || employee.emergency_person_relation || employee.emergency_person_dob || employee.emergency_person_aadhar_number || employee.emergency_person_aadhar_photo) {
@@ -841,7 +871,7 @@ const ManageEmployee = () => {
           <div className="page-header">
             <div className="row align-items-center">
               <div className="col">
-                <h3 className="page-title user-title">{data?._id ? 'Edit' : 'Add'} Employee {data?._id ? <>( {data?.employee_id} )</> : null}</h3>
+                <h3 className="page-title user-title">{data?._id ? 'Edit' : 'Add'} Employee {data?._id ? <>( {data?.full_name} )</> : null}</h3>
                 <ul className="breadcrumb">
                   <li className="breadcrumb-item"><Link to="/user/dashboard">Dashboard</Link></li>
                   <li className="breadcrumb-item"><Link to='/user/employee-management'>Employee Management</Link></li>
@@ -984,6 +1014,24 @@ const ManageEmployee = () => {
                       onChange={handleChange} name='email' value={employee?.email}
                     />
                     <div className='error'>{error?.email_err}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="row card_id">
+              <div className="col-md-12 col-lg-12 col-xxl-12 col-sm-12">
+                <div className="cardNum">
+                  <div className="mb-3">
+                    <label className="form-label">Projects (Multiple)</label>
+                    <MultiSelect
+                      options={projectsList}
+                      value={selectedProjects}
+                      onChange={setSelectedProjects}
+                      labelledBy="Select Projects"
+                      hasSelectAll={false}
+                      className="form-control p-0"
+                    />
                   </div>
                 </div>
               </div>
@@ -1616,7 +1664,7 @@ const ManageEmployee = () => {
                       <div className="col-md-4 col-lg-4 col-xxl-4 col-sm-12">
                         <div className="cardNum">
                           <div className="mb-3">
-                            <label className="form-label">DOB <span className='text-danger'> *</span></label>
+                            <label className="form-label">DOB</label>
                             <input type="date" className="form-control"
                               name='emergency_person_dob' onChange={handleChange} value={employee?.emergency_person_dob}
                             />
@@ -1628,7 +1676,7 @@ const ManageEmployee = () => {
                       <div className="col-md-4 col-lg-4 col-xxl-4 col-sm-12">
                         <div className="cardNum">
                           <div className="mb-3">
-                            <label className="form-label">Aadhaar Card No. <span className='text-danger'> *</span></label>
+                            <label className="form-label">Aadhaar Card No.</label>
                             <input type="number" className="form-control"
                               onWheel={(e) => e.target.blur()} onKeyDown={handleKeyDown}
                               name='emergency_person_aadhar_number' value={employee?.emergency_person_aadhar_number} onChange={handleChange}
@@ -1641,7 +1689,7 @@ const ManageEmployee = () => {
                       <div className="col-md-4 col-lg-4 col-xxl-4 col-sm-12">
                         <div className="cardNum">
                           <div className="mb-3">
-                            <label className="form-label">Aadhaar Card Image<span className='text-danger'> *</span></label>
+                            <label className="form-label">Aadhaar Card Image</label>
                             <input type="file" className="form-control"
                               onChange={handleEmergencyAadhar}
                             />

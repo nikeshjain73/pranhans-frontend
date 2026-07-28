@@ -134,7 +134,7 @@ const GroupList = () => {
                                     </ul>
                                 </div>
                                 <div className="col-auto float-end ms-auto">
-                                    {/* {/* <Link to='/user/manage-group' className="btn btn-success"><i className="fa-solid fa-plus"></i> Add Group</Link> */} */}
+                                    <Link to='/user/manage-group' className="btn btn-success"><i className="fa-solid fa-plus"></i> Add Group</Link>
                                 </div>
                             </div>
                         </div>
