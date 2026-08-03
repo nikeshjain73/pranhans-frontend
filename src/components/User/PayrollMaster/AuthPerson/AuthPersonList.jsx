@@ -129,7 +129,7 @@ const AuthPersonList = () => {
                                 </ul>
                             </div>
                             <div className="col-auto float-end ms-auto">
-                                {/* {/* <Link to='/user/manage-authorized-person' className="btn btn-success"><i className="fa-solid fa-plus"></i> Add Authorized Person</Link> */} */}
+                                <Link to='/user/manage-authorized-person' className="btn btn-success"><i className="fa-solid fa-plus"></i> Add Authorized Person</Link>
                             </div>
                         </div>
                     </div>
