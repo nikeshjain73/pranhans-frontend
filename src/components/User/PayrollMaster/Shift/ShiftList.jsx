@@ -71,42 +71,42 @@ const ShiftList = () => {
         );
     }, [currentPage, search, limit, entity]);
 
-    // const handleDelete = (id, title) => {
-    //     Swal.fire({
-    //         title: `Are you sure want to delete ${title}?`,
-    //         text: "You won't be able to revert this!",
-    //         icon: "warning",
-    //         showCancelButton: true,
-    //         confirmButtonColor: "#3085d6",
-    //         cancelButtonColor: "#d33",
-    //         confirmButtonText: "Yes, delete it!"
-    //     }).then((result) => {
-    //         if (result.isConfirmed) {
+    const handleDelete = (id, title) => {
+        Swal.fire({
+            title: `Are you sure want to delete ${title}?`,
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
 
-    //             const myurl = `${PAY_URL}/user/delete-shift`;
-    //             var bodyFormData = new URLSearchParams();
-    //             bodyFormData.append("id", id);
+                const myurl = `${PAY_URL}/user/delete-shift`;
+                var bodyFormData = new URLSearchParams();
+                bodyFormData.append("id", id);
 
-    //             axios({
-    //                 method: "delete",
-    //                 url: myurl,
-    //                 data: bodyFormData,
-    //                 headers: { "Content-Type": "application/x-www-form-urlencoded", Authorization: "Barrer " + localStorage.getItem('PAY_USER_TOKEN') },
-    //             }).then((response) => {
-    //                 console.log(response.data, 'DEL')
-    //                 if (response.data.success === true) {
-    //                     toast.success(response?.data?.message);
-    //                     setDisable(true);
-    //                 } else {
-    //                     toast.error(response?.data?.message);
-    //                 }
-    //             }).catch((error) => {
-    //                 toast.error("Something went wrong");
-    //                 console?.log("Errors", error);
-    //             });
-    //         }
-    //     });
-    // }
+                axios({
+                    method: "delete",
+                    url: myurl,
+                    data: bodyFormData,
+                    headers: { "Content-Type": "application/x-www-form-urlencoded", Authorization: "Barrer " + localStorage.getItem('PAY_USER_TOKEN') },
+                }).then((response) => {
+                    console.log(response.data, 'DEL')
+                    if (response.data.success === true) {
+                        toast.success(response?.data?.message);
+                        setDisable(true);
+                    } else {
+                        toast.error(response?.data?.message);
+                    }
+                }).catch((error) => {
+                    toast.error("Something went wrong");
+                    console?.log("Errors", error);
+                });
+            }
+        });
+    }
 
     const handleRefresh = () => {
         setDisable(true)
