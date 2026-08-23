@@ -129,7 +129,7 @@ const AuthPersonList = () => {
                                 </ul>
                             </div>
                             <div className="col-auto float-end ms-auto">
-                                {/* {/* <Link to='/user/manage-authorized-person' className="btn btn-success"><i className="fa-solid fa-plus"></i> Add Authorized Person</Link> */} */}
+                                <Link to='/user/manage-authorized-person' className="btn btn-success"><i className="fa-solid fa-plus"></i> Add Authorized Person</Link>
                             </div>
                         </div>
                     </div>
@@ -242,7 +242,7 @@ const AuthPersonList = () => {
                                                     <th>Sr.</th>
                                                     <th>Name</th>
                                                     <th>Status</th>
-                                                    {/* <th className="text-end">Action</th> */}
+                                                    <th className="text-end">Action</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
@@ -257,7 +257,22 @@ const AuthPersonList = () => {
                                                                 <span className="badge text-bg-danger">False</span>
                                                             )}
                                                         </td>
-                                                        {/* Action column removed */}
+                                                        <td className="text-end">
+                                                            <div className="dropdown dropdown-action">
+                                                                {/* eslint-disable jsx-a11y/anchor-is-valid */}
+                                                                <a href="#" className="action-icon dropdown-toggle"
+                                                                    data-bs-toggle="dropdown" aria-expanded="false"><i
+                                                                        className="material-icons">more_vert</i></a>
+                                                                <div className="dropdown-menu dropdown-menu-right">
+                                                                    <button type='button' onClick={() => navigate('/user/manage-authorized-person', { state: elem })} className="dropdown-item"><i
+                                                                        className="fa-solid fa-pencil m-r-5"></i> Edit</button>
+                                                                    <button type='button' className="dropdown-item"
+                                                                        onClick={() => handleDelete(elem?._id, elem?.name)}
+                                                                    ><i
+                                                                        className="fa-regular fa-trash-can m-r-5"></i> Delete</button>
+                                                                </div>
+                                                            </div>
+                                                        </td>
                                                     </tr>
                                                 )}
 
