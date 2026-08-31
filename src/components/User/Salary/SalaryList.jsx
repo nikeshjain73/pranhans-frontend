@@ -339,9 +339,9 @@ const isBankDetailOnly = DecryptCode('PAY_BANK_DETAIL');
                     <th>Month</th>
                     <th>Stop Salary</th>
                     <th>Status</th>
-                    <th className="text-end">Action</th>
                   </>
                 )}
+                <th className="text-end">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -388,32 +388,32 @@ const isBankDetailOnly = DecryptCode('PAY_BANK_DETAIL');
                           <span className="badge text-bg-danger">False</span>
                         )}
                       </td>
-                      <td className="text-end">
-                        <div className="dropdown dropdown-action">
-                          <a href="#" className="action-icon dropdown-toggle"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            <i className="material-icons">more_vert</i>
-                          </a>
-                          <div className="dropdown-menu dropdown-menu-right">
-                            <button
-                              type="button"
-                              onClick={() => navigate('/user/manage-salary', { state: elem })}
-                              className="dropdown-item"
-                            >
-                              <i className="fa-solid fa-pencil m-r-5"></i> Edit
-                            </button>
-                            <button
-                              type="button"
-                              className="dropdown-item"
-                              onClick={() => handleDelete(elem?._id, elem.employee?.full_name)}
-                            >
-                              <i className="fa-regular fa-trash-can m-r-5"></i> Delete
-                            </button>
-                          </div>
-                        </div>
-                      </td>
                     </>
                   )}
+                  <td className="text-end">
+                    <div className="dropdown dropdown-action">
+                      <a href="#" className="action-icon dropdown-toggle"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        <i className="material-icons">more_vert</i>
+                      </a>
+                      <div className="dropdown-menu dropdown-menu-right">
+                        <button
+                          type="button"
+                          onClick={() => navigate('/user/manage-salary', { state: elem })}
+                          className="dropdown-item"
+                        >
+                          <i className="fa-solid fa-pencil m-r-5"></i> Edit
+                        </button>
+                        <button
+                          type="button"
+                          className="dropdown-item"
+                          onClick={() => handleDelete(elem?._id, elem.employee?.full_name)}
+                        >
+                          <i className="fa-regular fa-trash-can m-r-5"></i> Delete
+                        </button>
+                      </div>
+                    </div>
+                  </td>
                 </tr>
               ))}
 
