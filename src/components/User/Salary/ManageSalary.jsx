@@ -245,120 +245,6 @@ const ManageSalary = () => {
     setIsCollapsed(!isCollapsed);
   }
 
-  // const handleSubmit = (more) => {
-  //   if (!data?._id) {
-  //     if (formattedDate > moment(localStorage.getItem('PAY_USER_END_YEAR')).format('YYYY-MM-DD')) {
-  //       toast.error('Current date has passed the financial year end date. Please contact the administrator to add the new financial year.');
-  //       return;
-  //     }
-  //   }
-  //   if (validation()) {
-  //     if (parseFloat(perhour_ot_salary) === 0 || perhour_ot_salary === '') {
-  //       const countPerHour = parseFloat(salary.perday_salary) / parseFloat(salary.working_hour);
-  //       setPerhour_ot_salary(parseFloat(countPerHour.toFixed(2)));
-  //       setIsSubmitPending(true);
-  //     } else {
-  //       performSubmit(more);
-  //     }
-  //   };
-  // }
-
-  // useEffect(() => {
-  //   if (isSubmitPending && perhour_ot_salary !== 0) {
-  //     performSubmit();
-  //     setIsSubmitPending(false);
-  //   }
-  //   // eslint-disable-next-line
-  // }, [perhour_ot_salary, isSubmitPending]);
-
-  // const handleSubmit = (more) => {
-  //   // if (!data?._id) {
-  //   //   if (formattedDate > moment(localStorage.getItem('PAY_USER_END_YEAR')).format('YYYY-MM-DD')) {
-  //   //     toast.error('Current date has passed the financial year end date. Please contact the administrator to add the new financial year.')
-  //   //     return
-  //   //   }
-  //   // }
-
-  //   const countPerHour = parseFloat(salary.perday_salary) / parseFloat(salary.working_hour);
-  //   setPerhour_ot_salary(parseFloat(countPerHour.toFixed(2)));
-
-  //   if (validation()) {
-
-  //     if (more === 'true') {
-  //       setDisableMore(true);
-  //     }
-  //     setDisable(true);
-  //     const bodyFormData = new URLSearchParams();
-  //     bodyFormData.append('firm_id', localStorage.getItem('PAY_USER_FIRM_ID'));
-  //     bodyFormData.append('year_id', localStorage.getItem('PAY_USER_YEAR_ID'));
-  //     bodyFormData.append('employee', selectedEmployee[0]?.value);
-  //     bodyFormData.append('salary_type', salary?.salary_type);
-  //     bodyFormData.append('working_day', salary?.working_day);
-  //     bodyFormData.append('working_hour', salary?.working_hour);
-  //     bodyFormData.append('perday_salary', salary?.perday_salary);
-  //     bodyFormData.append('total_salary', salary?.total_salary);
-  //     bodyFormData.append('basic', salary?.basic);
-  //     bodyFormData.append('hra', salary?.hra);
-  //     bodyFormData.append('conveyance_allowance', salary?.conveyance_allowance);
-  //     bodyFormData.append('medical_allowance', salary?.medical_allowance);
-  //     bodyFormData.append('washing', salary?.washing);
-  //     bodyFormData.append('other', salary?.other);
-  //     bodyFormData.append('month', salaryTwo?.month);
-  //     bodyFormData.append('department', salaryTwo?.department);
-  //     bodyFormData.append('work_day_id', salaryTwo?.workDay_id);
-  //     bodyFormData.append('bank_name', salary?.bank_name);
-  //     bodyFormData.append('bank_branch_name', salary?.bank_branch_name);
-  //     bodyFormData.append('bank_account_no', salary?.bank_account_no);
-  //     bodyFormData.append('bank_account_ifsc', salary?.bank_account_ifsc);
-  //     bodyFormData.append('is_pf', salary?.is_pf);
-  //     bodyFormData.append('is_esi', salary?.is_esi);
-  //     bodyFormData.append('is_pt', salary?.is_pt);
-  //     bodyFormData.append('is_bonus', salary?.is_bonus);
-  //     bodyFormData.append('is_stop_salary', isCollapsed);
-  //     bodyFormData.append('remark', salary?.remark);
-  //     bodyFormData.append('tds', salary?.tds === null ? 0 : salary?.tds);
-  //     bodyFormData.append('perhour_ot_salary', parseFloat(countPerHour.toFixed(2)))
-  //     if (data?._id) {
-  //       bodyFormData.append('id', data?._id);
-  //       bodyFormData?.append('status', selectValue);
-  //     }
-  //     axios({
-  //       method: 'post',
-  //       url: `${PAY_URL}/user/manage-salary`,
-  //       data: bodyFormData,
-  //       headers: { 'Content-Type': 'application/x-www-form-urlencoded', Authorization: "Bearer " + localStorage.getItem('PAY_USER_TOKEN') }
-  //     }).then((response) => {
-  //       // console.log(response?.data);
-  //       if (response.data.success === true) {
-
-  //         if (more !== 'true') {
-  //           navigate('/user/salary-management');
-  //         }
-  //         toast.success(response?.data?.message)
-  //         handleReset();
-  //         setIsCollapsed(false);
-  //       }
-  //       setDisable(false);
-  //       if (more === 'true') {
-  //         setDisableMore(false);
-  //       }
-  //     }).catch((error) => {
-  //       // console.log(error);
-  //       toast.error(error?.response?.data?.message);
-  //       setDisable(false);
-  //       if (more === 'true') {
-  //         setDisableMore(false);
-  //       }
-  //     }).finally(() => {
-  //       setDisableMore(false);
-  //       setDisable(false);
-  //     });
-  //   }
-
-
-
-
-  // }
   const handleSubmit = (more) => {
     const countPerHour = parseFloat(salary.perday_salary) / parseFloat(salary.working_hour);
     setPerhour_ot_salary(parseFloat(countPerHour.toFixed(2)));
@@ -462,99 +348,7 @@ const ManageSalary = () => {
     }
   }
 
-  // const validation = () => {
-  //   let isValid = true;
-  //   let err = {};
 
-  //   if (!selectedEmployee?.length > 0) {
-  //     isValid = false;
-  //     err['employee_err'] = 'Please select employee'
-  //   }
-  //   if (!salaryTwo?.department) {
-  //     isValid = false;
-  //     err['department_err'] = 'Please select department'
-  //   }
-  //   if (!salaryTwo?.month) {
-  //     isValid = false;
-  //     err['month_err'] = 'Please select month'
-  //   }
-  //   if (!salaryTwo?.workDay_id) {
-  //     isValid = false;
-  //     toast.error('Please enter working day data for this month and department')
-  //   }
-  //   if (!salary?.salary_type) {
-  //     isValid = false;
-  //     err['salary_type_err'] = 'Please select salary type'
-  //   }
-  //   if (!salary?.working_hour) {
-  //     isValid = false;
-  //     err['working_hour_err'] = 'Please enter working hours'
-  //   }
-  //   if (!salary?.working_day) {
-  //     isValid = false;
-  //     err['working_day_err'] = 'Please enter working day'
-  //   }
-  //   // if (!salary?.basic) {
-  //   //   isValid = false;
-  //   //   err['basic_err'] = 'Please enter basic salary'
-  //   // }
-
-  //   if (salary.total_salary === 0) {
-  //     isValid = false;
-  //     err['total_salary_err'] = 'Total salary cannot be zero. Please add at least one salary data.';
-  //   }
-  //   if (!salary?.bank_name) {
-  //     isValid = false;
-  //     err['bank_name_err'] = 'Please select bank name'
-  //   }
-  //   if (!salary?.bank_branch_name) {
-  //     isValid = false;
-  //     err['bank_branch_name_err'] = 'Please enter branch name'
-  //   }
-  //   if (!salary?.bank_account_ifsc) {
-  //     isValid = false;
-  //     err['bank_account_ifsc_err'] = 'Please enter account IFSC';
-  //   } else {
-  //     const ifscPattern = /^[A-Z]{4}0[A-Z0-9]{6}$/i;
-  //     if (!ifscPattern.test(salary.bank_account_ifsc)) {
-  //       isValid = false;
-  //       err['bank_account_ifsc_err'] = 'Please enter a valid IFSC code';
-  //     }
-  //   }
-
-  //   if (!salary?.bank_account_no) {
-  //     isValid = false;
-  //     err['bank_account_no_err'] = 'Please enter account no.'
-  //   }
-  //   if (isCollapsed === true) {
-  //     if (!salary?.remark) {
-  //       isValid = false;
-  //       err['remark_err'] = 'Please enter remark'
-  //     }
-  //   } else if (isCollapsed === false) {
-  //     if (salary?.remark) {
-  //       isValid = false;
-  //       toast.error('Please remove remark before unchecking stop salary')
-  //     }
-  //   }
-  //   const nonNegativeFields = [
-  //     'tds', 'perday_salary', 'total_salary', 'basic',
-  //     'hra', 'other', 'conveyance_allowance', 'medical_allowance', 'washing'
-  //   ];
-  //   nonNegativeFields.forEach(field => {
-  //     if (salary[field] < 0) {
-  //       isValid = false;
-  //       err[`${field}_err`] = `${field.replace(/_/g, ' ')} cannot be negative`;
-  //     }
-  //   });
-  //   if (perhour_ot_salary < 0) {
-  //     isValid = false;
-  //     err['perhour_ot_salary_err'] = 'Perhour ot salary cannot be negative'
-  //   }
-
-  //   setError(err);
-  //   return isValid;
-  // }
   const validation = () => {
     let isValid = true;
     let err = {};
@@ -1301,6 +1095,18 @@ const ManageSalary = () => {
         <Sidebar />
         <div className="page-wrapper">
           <div className="content container-fluid">
+            <div className="page-header">
+              <div className="row align-items-center">
+                <div className="col">
+                  <h3 className="page-title user-title">{data?._id ? 'Edit' : 'Add'} Salary</h3>
+                  <ul className="breadcrumb">
+                    <li className="breadcrumb-item"><Link to="/user/dashboard">Dashboard</Link></li>
+                    <li className="breadcrumb-item"><Link to='/user/salary-management'>Salary Management</Link></li>
+                    <li className="breadcrumb-item active">{data?._id ? 'Edit' : 'Add'} Salary</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
             {/* <h4>Full Salary Form (Sub-user)</h4> */}
             <div className="card p-3 basicform">
               <div className=" mb-3 titleForm border-bottom">
@@ -1835,6 +1641,18 @@ const ManageSalary = () => {
         <Sidebar />
         <div className='page-wrapper'>
           <div className="content container-fluid">
+            <div className="page-header">
+              <div className="row align-items-center">
+                <div className="col">
+                  <h3 className="page-title user-title">{data?._id ? 'Edit' : 'Add'} Bank Details</h3>
+                  <ul className="breadcrumb">
+                    <li className="breadcrumb-item"><Link to="/user/dashboard">Dashboard</Link></li>
+                    <li className="breadcrumb-item"><Link to='/user/salary-management'>Bank Details</Link></li>
+                    <li className="breadcrumb-item active">{data?._id ? 'Edit' : 'Add'} Bank Details</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
             <div className='row card_id'>
               <div className="col-md-4 col-lg-4 col-xxl-4 col-sm-12">
                 <div className="cardNum">
