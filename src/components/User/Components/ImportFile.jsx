@@ -3,7 +3,7 @@ import ProcessLoader from './ProcessLoader';
 import axios from 'axios';
 import toast from 'react-hot-toast';
 
-const ImportFile = ({ url }) => {
+const ImportFile = ({ url, onSuccess }) => {
 
     const [disable, setDisable] = useState(false);
 
@@ -22,6 +22,9 @@ const ImportFile = ({ url }) => {
         var bodyFormData = new FormData();
         bodyFormData.append("file", e?.target?.files[0]);
         bodyFormData.append("firm_id", localStorage.getItem('PAY_USER_FIRM_ID'));
+        if (localStorage.getItem('PAY_USER_YEAR_ID') !== 'undefined') {
+            bodyFormData.append("year_id", localStorage.getItem('PAY_USER_YEAR_ID'));
+        }
         axios({
             method: "post",
             url: url,
@@ -31,10 +34,15 @@ const ImportFile = ({ url }) => {
             // console.log("=====", result);
             if (result.data.success === true) {
                 toast.success(result?.data?.message);
+                if (onSuccess) {
+                    onSuccess();
+                }
             } else {
                 toast.error(result?.data?.message)
             }
             setDisable(false);
+            // clear the file input
+            e.target.value = '';
         }).catch((error) => {
             toast.error(error?.response?.data?.message);
             setDisable(false);

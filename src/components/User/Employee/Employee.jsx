@@ -10,6 +10,7 @@ import Loader from '../Pages/Loader';
 import { Pagination } from '../Table';
 import { Dropdown, Modal } from 'react-bootstrap';
 import CopyRight from '../Pages/CopyRight';
+import ImportFile from '../Components/ImportFile';
 
 const Employee = () => {
 
@@ -259,10 +260,19 @@ const Employee = () => {
                     </div>
 
                     <div className="row filter-row justify-content-end">
-                        {/* <div className='col-sm-12 col-md-4 d-flex gap-2'>
-                            <ImportFile />
-                            <SampleFile />
-                        </div> */}
+                        <div className='col-sm-12 col-md-4 d-flex gap-2'>
+                            <ImportFile url={`${PAY_URL}/user/import-employee`} onSuccess={handleRefresh} />
+                            <a 
+                                href="/employee_import_sample.xlsx" 
+                                download 
+                                className="btn btn-refresh"
+                                data-toggle="tooltip" 
+                                data-placement="top" 
+                                title="Download Format"
+                            >
+                                <i className="fa-solid fa-download"></i>
+                            </a>
+                        </div>
                         <div className="col-sm-12 col-md-8">
                             <div className="row justify-content-end">
                                 <div className="col-md-12 mb-2">
